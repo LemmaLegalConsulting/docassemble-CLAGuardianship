@@ -201,7 +201,7 @@ code: |
   parents.gather()
 
   for parent in parents:
-    if not parent.is_deceased and parent.agrees_to_guardianship:
+    if parent.is_deceased is False and parent.agrees_to_guardianship:
       parent.parental_relationship
 
   if parents_deceased:
@@ -750,7 +750,7 @@ fields:
       is: False
 ---
 if: |
-  i == 0 or ( len(parents.complete_elements().filter(is_deceased=True).filter(agrees_to_guardianship=True)) == 1 )
+  i == 0 or ( len(parents.complete_elements().filter(is_deceased=False).filter(agrees_to_guardianship=True)) == 1 )
 id: parent relationship
 question: |
   Adding ${ parents[i] }'s parental relationship to ${ children.familiar() } on the form
